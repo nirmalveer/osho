@@ -234,6 +234,16 @@ def element(parent, name, text):
     return child
 
 
+TRANSCRIPT_LABELS = {'english': 'Read the transcript on OshoWorld',
+                     'hindi': 'OshoWorld पर प्रवचन पढ़ें (Read the transcript on OshoWorld)'}
+
+
+def show_notes(page, language):
+    # Link only: transcripts stay on OshoWorld and are never copied into feeds.
+    label = TRANSCRIPT_LABELS.get(language, TRANSCRIPT_LABELS['english'])
+    return f'<p><a href="{page}">{label}</a></p>'
+
+
 def clean_title(title):
     return re.sub(r'\s*#?\s*\d+\s*-\s*\d+\s*$', '', title).strip()
 
@@ -321,7 +331,9 @@ def build():
             index = positions[track['id']]
             item = ET.SubElement(channel, 'item')
             element(item, 'title', track['title'])
-            element(item, 'link', SOURCE + '/' + track['slug'] if track['slug'] else series['page_url'])
+            page = SOURCE + '/' + track['slug'] if track['slug'] else series['page_url']
+            element(item, 'link', page)
+            element(item, 'description', show_notes(page, series['language']))
             ET.SubElement(item, 'enclosure', url=track['url'], type='audio/mpeg', length=str(files[track['url']]['length']))
             basename = unquote(urlsplit(track['url']).path).rsplit('/', 1)[-1].casefold()
             identity = old.get('episodes', {}).get(basename)

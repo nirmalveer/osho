@@ -50,6 +50,11 @@ class SourceTests(unittest.TestCase):
         m.validate()
         m.package()
 
+    def test_show_notes_link_only(self):
+        notes = m.show_notes('https://oshoworld.com/ah-this-01', 'english')
+        self.assertEqual(notes, '<p><a href="https://oshoworld.com/ah-this-01">Read the transcript on OshoWorld</a></p>')
+        self.assertIn('OshoWorld', m.show_notes('https://oshoworld.com/tao-upanishad-01', 'hindi'))
+
     def test_tao_complete_and_sequential(self):
         path = m.ROOT / 'Hindi/Tao Upanishad.xml'
         if not path.exists():
