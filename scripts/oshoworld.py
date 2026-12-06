@@ -234,14 +234,9 @@ def element(parent, name, text):
     return child
 
 
-TRANSCRIPT_LABELS = {'english': 'Read the transcript on OshoWorld',
-                     'hindi': 'OshoWorld पर प्रवचन पढ़ें (Read the transcript on OshoWorld)'}
-
-
 def show_notes(page, language):
-    # Link only: transcripts stay on OshoWorld and are never copied into feeds.
-    label = TRANSCRIPT_LABELS.get(language, TRANSCRIPT_LABELS['english'])
-    return f'<p><a href="{page}">{label}</a></p>'
+    # Link only: transcripts (where OshoWorld has one) stay on OshoWorld.
+    return f'<p><a href="{page}">Open on OshoWorld</a></p>'
 
 
 def clean_title(title):

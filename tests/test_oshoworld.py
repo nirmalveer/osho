@@ -52,8 +52,8 @@ class SourceTests(unittest.TestCase):
 
     def test_show_notes_link_only(self):
         notes = m.show_notes('https://oshoworld.com/ah-this-01', 'english')
-        self.assertEqual(notes, '<p><a href="https://oshoworld.com/ah-this-01">Read the transcript on OshoWorld</a></p>')
-        self.assertIn('OshoWorld', m.show_notes('https://oshoworld.com/tao-upanishad-01', 'hindi'))
+        self.assertEqual(notes, '<p><a href="https://oshoworld.com/ah-this-01">Open on OshoWorld</a></p>')
+        self.assertEqual(m.show_notes('https://oshoworld.com/tao-upanishad-01', 'hindi'), '<p><a href="https://oshoworld.com/tao-upanishad-01">Open on OshoWorld</a></p>')
 
     def test_tao_complete_and_sequential(self):
         path = m.ROOT / 'Hindi/Tao Upanishad.xml'
